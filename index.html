@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praveen Kumar S P — Business Development Manager</title>
+  <meta name="description" content="Praveen Kumar S P — Business Development Manager. I turn first conversations into long-term partnerships." />
+  <meta name="theme-color" content="#07070a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label" id="cursorLabel"></em></span></div>
+
+  <!-- ── Loader ─────────────────────────────────────────────────────── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__glow"></div>
+    <canvas class="loader__gl" id="introGL"></canvas>
+    <div class="loader__flare" id="introFlare"><i></i></div>
+    <div class="loader__flash" id="introFlash"></div>
+    <div class="loader__top"><span data-bind="fullName"></span><span>Portfolio ©<span data-year></span></span></div>
+    <div class="loader__name" id="loaderName"></div>
+    <div class="loader__bottom">
+      <span class="loader__count"><span id="loaderCount">0</span></span>
+      <span class="loader__role" data-bind="role"></span>
+      <button class="loader__skip" id="introSkip" type="button">Skip intro</button>
+    </div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+  </div>
+
+
+  <!-- ── Nav ────────────────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" data-scroll="#top" data-cursor-hover>PK<sup>©</sup></a>
+    <div class="nav__dock" id="navDock">
+      <nav class="nav__links">
+        <span class="nav__ind" id="navInd" aria-hidden="true"></span>
+        <a href="#about" data-scroll="#about"><span class="roll"><span data-text="About">About</span></span></a>
+        <a href="#expertise" data-scroll="#expertise"><span class="roll"><span data-text="Expertise">Expertise</span></span></a>
+        <a href="#experience" data-scroll="#experience"><span class="roll"><span data-text="Journey">Journey</span></span></a>
+        <a href="#work" data-scroll="#work"><span class="roll"><span data-text="Work">Work</span></span></a>
+        <a href="#moments" data-scroll="#moments"><span class="roll"><span data-text="Moments">Moments</span></span></a>
+      </nav>
+    </div>
+    <a href="#contact" class="nav__cta magnetic" data-scroll="#contact"><span>Let's talk</span><i></i></a>
+    <button class="nav__menu" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu">
+    <nav>
+      <a href="#about" data-scroll="#about"><em>01</em>About</a>
+      <a href="#expertise" data-scroll="#expertise"><em>02</em>Expertise</a>
+      <a href="#experience" data-scroll="#experience"><em>03</em>Journey</a>
+      <a href="#work" data-scroll="#work"><em>04</em>Work</a>
+      <a href="#moments" data-scroll="#moments"><em>05</em>Moments</a>
+      <a href="#contact" data-scroll="#contact"><em>06</em>Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- particle layer shared by the hero and the "method" story (stays fixed while they scroll) -->
+    <div class="fx" id="fx" aria-hidden="true"><canvas class="fx__gl" id="heroGL"></canvas></div>
+
+    <!-- ── 01 HERO ──────────────────────────────────────────────────── -->
+    <section class="hero sec" id="top">
+      <div class="sx hero__pin">
+        <div class="blob blob--violet" style="left:-12%;top:-20%"></div>
+        <div class="blob blob--cyan" style="right:-15%;top:10%"></div>
+        <div class="hero__meta hero__meta--l"><span>(01)</span><span>Portfolio — <span data-year></span></span></div>
+        <div class="hero__meta hero__meta--r"><i class="live"></i><span data-bind="status"></span></div>
+        <h1 class="hero__name" id="heroName" aria-label="Praveen Kumar S P"></h1>
+        <div class="hero__aura" aria-hidden="true"></div>
+        <div class="hero__figure" id="heroFigure">
+          <img src="assets/img/web/praveen-hero.webp" alt="Praveen Kumar S P" fetchpriority="high" />
+          <!-- cyber outline: light runs around his silhouette + a scan line inside it -->
+          <svg class="trace" viewBox="0 0 770 1400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="trGrad" x1="0" y1="0" x2="770" y2="1400" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#d4ff3f" /><stop offset="0.5" stop-color="#3ff2d4" /><stop offset="1" stop-color="#5b8cff" />
+              </linearGradient>
+              <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3ff2d4" stop-opacity="0" /><stop offset="0.85" stop-color="#3ff2d4" stop-opacity="0.22" /><stop offset="1" stop-color="#d4ff3f" stop-opacity="0.7" />
+              </linearGradient>
+              <clipPath id="trClip"><path d="M553 1399 L418 1399 L413 1370 L402 1347 L396 1327 L384 1256 L382 1225 L368 1186 L366 1170 L367 1156 L364 1153 L355 1158 L352 1164 L347 1184 L336 1269 L311 1329 L308 1343 L304 1373 L294 1399 L151 1399 L158 1389 L172 1376 L174 1369 L160 1288 L158 1263 L159 1245 L158 1208 L153 1165 L151 1163 L142 1162 L132 1160 L114 1150 L100 1134 L87 1104 L87 1094 L90 1077 L92 1066 L98 1050 L99 1038 L96 974 L83 889 L80 857 L80 800 L84 738 L90 688 L88 684 L68 679 L66 678 L65 675 L68 661 L68 650 L75 614 L102 504 L103 484 L107 465 L112 449 L118 437 L160 394 L195 374 L243 354 L273 345 L294 329 L310 309 L310 304 L304 299 L301 294 L296 275 L287 264 L281 252 L280 228 L284 210 L291 197 L286 178 L289 172 L286 171 L282 174 L276 173 L272 169 L268 161 L266 150 L269 138 L270 122 L274 113 L294 94 L304 90 L335 69 L343 67 L360 60 L403 58 L422 59 L429 62 L442 69 L448 75 L463 97 L480 107 L489 117 L500 133 L502 141 L509 147 L513 154 L516 163 L517 173 L509 189 L498 198 L499 210 L495 220 L494 239 L492 254 L489 265 L482 276 L472 284 L460 299 L451 315 L450 320 L468 340 L489 357 L502 365 L541 381 L568 397 L585 409 L599 424 L625 463 L633 472 L636 480 L642 512 L654 561 L676 635 L683 668 L684 676 L681 695 L676 700 L663 706 L661 708 L666 772 L657 816 L650 844 L625 908 L603 957 L603 964 L611 977 L611 984 L601 1006 L598 1008 L590 1008 L587 1009 L578 1025 L575 1033 L575 1051 L569 1063 L565 1080 L563 1134 L561 1152 L562 1174 L558 1194 L554 1208 L550 1233 L543 1261 L547 1275 L559 1293 L562 1307 L560 1317 L552 1331 L550 1362 L546 1383 L546 1387 L553 1397 L553 1399Z" /></clipPath>
+            </defs>
+            <g clip-path="url(#trClip)"><rect class="trace__scan" x="0" y="0" width="770" height="260" fill="url(#scanGrad)" /></g>
+            <path class="trace__base" d="M553 1399 L418 1399 L413 1370 L402 1347 L396 1327 L384 1256 L382 1225 L368 1186 L366 1170 L367 1156 L364 1153 L355 1158 L352 1164 L347 1184 L336 1269 L311 1329 L308 1343 L304 1373 L294 1399 L151 1399 L158 1389 L172 1376 L174 1369 L160 1288 L158 1263 L159 1245 L158 1208 L153 1165 L151 1163 L142 1162 L132 1160 L114 1150 L100 1134 L87 1104 L87 1094 L90 1077 L92 1066 L98 1050 L99 1038 L96 974 L83 889 L80 857 L80 800 L84 738 L90 688 L88 684 L68 679 L66 678 L65 675 L68 661 L68 650 L75 614 L102 504 L103 484 L107 465 L112 449 L118 437 L160 394 L195 374 L243 354 L273 345 L294 329 L310 309 L310 304 L304 299 L301 294 L296 275 L287 264 L281 252 L280 228 L284 210 L291 197 L286 178 L289 172 L286 171 L282 174 L276 173 L272 169 L268 161 L266 150 L269 138 L270 122 L274 113 L294 94 L304 90 L335 69 L343 67 L360 60 L403 58 L422 59 L429 62 L442 69 L448 75 L463 97 L480 107 L489 117 L500 133 L502 141 L509 147 L513 154 L516 163 L517 173 L509 189 L498 198 L499 210 L495 220 L494 239 L492 254 L489 265 L482 276 L472 284 L460 299 L451 315 L450 320 L468 340 L489 357 L502 365 L541 381 L568 397 L585 409 L599 424 L625 463 L633 472 L636 480 L642 512 L654 561 L676 635 L683 668 L684 676 L681 695 L676 700 L663 706 L661 708 L666 772 L657 816 L650 844 L625 908 L603 957 L603 964 L611 977 L611 984 L601 1006 L598 1008 L590 1008 L587 1009 L578 1025 L575 1033 L575 1051 L569 1063 L565 1080 L563 1134 L561 1152 L562 1174 L558 1194 L554 1208 L550 1233 L543 1261 L547 1275 L559 1293 L562 1307 L560 1317 L552 1331 L550 1362 L546 1383 L546 1387 L553 1397 L553 1399Z" />
+            <path class="trace__run trace__halo" pathLength="1000" d="M553 1399 L418 1399 L413 1370 L402 1347 L396 1327 L384 1256 L382 1225 L368 1186 L366 1170 L367 1156 L364 1153 L355 1158 L352 1164 L347 1184 L336 1269 L311 1329 L308 1343 L304 1373 L294 1399 L151 1399 L158 1389 L172 1376 L174 1369 L160 1288 L158 1263 L159 1245 L158 1208 L153 1165 L151 1163 L142 1162 L132 1160 L114 1150 L100 1134 L87 1104 L87 1094 L90 1077 L92 1066 L98 1050 L99 1038 L96 974 L83 889 L80 857 L80 800 L84 738 L90 688 L88 684 L68 679 L66 678 L65 675 L68 661 L68 650 L75 614 L102 504 L103 484 L107 465 L112 449 L118 437 L160 394 L195 374 L243 354 L273 345 L294 329 L310 309 L310 304 L304 299 L301 294 L296 275 L287 264 L281 252 L280 228 L284 210 L291 197 L286 178 L289 172 L286 171 L282 174 L276 173 L272 169 L268 161 L266 150 L269 138 L270 122 L274 113 L294 94 L304 90 L335 69 L343 67 L360 60 L403 58 L422 59 L429 62 L442 69 L448 75 L463 97 L480 107 L489 117 L500 133 L502 141 L509 147 L513 154 L516 163 L517 173 L509 189 L498 198 L499 210 L495 220 L494 239 L492 254 L489 265 L482 276 L472 284 L460 299 L451 315 L450 320 L468 340 L489 357 L502 365 L541 381 L568 397 L585 409 L599 424 L625 463 L633 472 L636 480 L642 512 L654 561 L676 635 L683 668 L684 676 L681 695 L676 700 L663 706 L661 708 L666 772 L657 816 L650 844 L625 908 L603 957 L603 964 L611 977 L611 984 L601 1006 L598 1008 L590 1008 L587 1009 L578 1025 L575 1033 L575 1051 L569 1063 L565 1080 L563 1134 L561 1152 L562 1174 L558 1194 L554 1208 L550 1233 L543 1261 L547 1275 L559 1293 L562 1307 L560 1317 L552 1331 L550 1362 L546 1383 L546 1387 L553 1397 L553 1399Z" />
+            <path class="trace__run" pathLength="1000" d="M553 1399 L418 1399 L413 1370 L402 1347 L396 1327 L384 1256 L382 1225 L368 1186 L366 1170 L367 1156 L364 1153 L355 1158 L352 1164 L347 1184 L336 1269 L311 1329 L308 1343 L304 1373 L294 1399 L151 1399 L158 1389 L172 1376 L174 1369 L160 1288 L158 1263 L159 1245 L158 1208 L153 1165 L151 1163 L142 1162 L132 1160 L114 1150 L100 1134 L87 1104 L87 1094 L90 1077 L92 1066 L98 1050 L99 1038 L96 974 L83 889 L80 857 L80 800 L84 738 L90 688 L88 684 L68 679 L66 678 L65 675 L68 661 L68 650 L75 614 L102 504 L103 484 L107 465 L112 449 L118 437 L160 394 L195 374 L243 354 L273 345 L294 329 L310 309 L310 304 L304 299 L301 294 L296 275 L287 264 L281 252 L280 228 L284 210 L291 197 L286 178 L289 172 L286 171 L282 174 L276 173 L272 169 L268 161 L266 150 L269 138 L270 122 L274 113 L294 94 L304 90 L335 69 L343 67 L360 60 L403 58 L422 59 L429 62 L442 69 L448 75 L463 97 L480 107 L489 117 L500 133 L502 141 L509 147 L513 154 L516 163 L517 173 L509 189 L498 198 L499 210 L495 220 L494 239 L492 254 L489 265 L482 276 L472 284 L460 299 L451 315 L450 320 L468 340 L489 357 L502 365 L541 381 L568 397 L585 409 L599 424 L625 463 L633 472 L636 480 L642 512 L654 561 L676 635 L683 668 L684 676 L681 695 L676 700 L663 706 L661 708 L666 772 L657 816 L650 844 L625 908 L603 957 L603 964 L611 977 L611 984 L601 1006 L598 1008 L590 1008 L587 1009 L578 1025 L575 1033 L575 1051 L569 1063 L565 1080 L563 1134 L561 1152 L562 1174 L558 1194 L554 1208 L550 1233 L543 1261 L547 1275 L559 1293 L562 1307 L560 1317 L552 1331 L550 1362 L546 1383 L546 1387 L553 1397 L553 1399Z" />
+            <path class="trace__run trace__run--b" pathLength="1000" d="M553 1399 L418 1399 L413 1370 L402 1347 L396 1327 L384 1256 L382 1225 L368 1186 L366 1170 L367 1156 L364 1153 L355 1158 L352 1164 L347 1184 L336 1269 L311 1329 L308 1343 L304 1373 L294 1399 L151 1399 L158 1389 L172 1376 L174 1369 L160 1288 L158 1263 L159 1245 L158 1208 L153 1165 L151 1163 L142 1162 L132 1160 L114 1150 L100 1134 L87 1104 L87 1094 L90 1077 L92 1066 L98 1050 L99 1038 L96 974 L83 889 L80 857 L80 800 L84 738 L90 688 L88 684 L68 679 L66 678 L65 675 L68 661 L68 650 L75 614 L102 504 L103 484 L107 465 L112 449 L118 437 L160 394 L195 374 L243 354 L273 345 L294 329 L310 309 L310 304 L304 299 L301 294 L296 275 L287 264 L281 252 L280 228 L284 210 L291 197 L286 178 L289 172 L286 171 L282 174 L276 173 L272 169 L268 161 L266 150 L269 138 L270 122 L274 113 L294 94 L304 90 L335 69 L343 67 L360 60 L403 58 L422 59 L429 62 L442 69 L448 75 L463 97 L480 107 L489 117 L500 133 L502 141 L509 147 L513 154 L516 163 L517 173 L509 189 L498 198 L499 210 L495 220 L494 239 L492 254 L489 265 L482 276 L472 284 L460 299 L451 315 L450 320 L468 340 L489 357 L502 365 L541 381 L568 397 L585 409 L599 424 L625 463 L633 472 L636 480 L642 512 L654 561 L676 635 L683 668 L684 676 L681 695 L676 700 L663 706 L661 708 L666 772 L657 816 L650 844 L625 908 L603 957 L603 964 L611 977 L611 984 L601 1006 L598 1008 L590 1008 L587 1009 L578 1025 L575 1033 L575 1051 L569 1063 L565 1080 L563 1134 L561 1152 L562 1174 L558 1194 L554 1208 L550 1233 L543 1261 L547 1275 L559 1293 L562 1307 L560 1317 L552 1331 L550 1362 L546 1383 L546 1387 L553 1397 L553 1399Z" />
+          </svg>
+        </div>
+        <div class="hero__bottom">
+          <div class="hero__role">
+            <p class="hero__last grad" data-bind="lastName"></p>
+            <p class="hero__title" data-bind="role"></p>
+          </div>
+          <p class="hero__line" data-bind="hero.line"></p>
+          <a href="#about" class="hero__badge" data-scroll="#about" data-cursor-hover aria-label="Scroll to about">
+            <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs><text><textPath href="#circ">Scroll to explore • Scroll to explore • </textPath></text></svg>
+            <i>↓</i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── THE METHOD — the particles leave the wave and form shapes as you scroll ── -->
+    <section class="story sec" id="story">
+      <div class="sx story__pin">
+        <div class="label story__label"><span>✦</span><span>The method</span></div>
+        <div class="story__caps" id="storyCaps"></div>
+        <div class="story__dots" id="storyDots"></div>
+        <div class="story__prog"><i id="storyBar"></i></div>
+      </div>
+    </section>
+
+    <!-- ── 02 ABOUT ─────────────────────────────────────────────────── -->
+    <section class="about sec" id="about">
+      <div class="sx">
+        <div class="blob blob--orange" style="right:-18%;top:-10%"></div>
+        <div class="blob blob--pink" style="left:-20%;bottom:-10%"></div>
+        <div class="wrap">
+          <div class="label"><span>(02)</span><span>About</span></div>
+          <p class="manifesto" id="manifesto"></p>
+          <div class="about__grid">
+            <figure class="about__photo" id="aboutPhoto" data-cursor="Hello">
+              <div class="about__photo-in"><img src="assets/img/web/praveen-road-center.webp" alt="Praveen Kumar S P standing on a mountain road" loading="lazy" decoding="async" /></div>
+              <div class="seal seal--about" aria-hidden="true">
+                <svg class="seal__ring" viewBox="0 0 120 120"><defs><path id="sealA" d="M60 60 m-49 0 a49 49 0 1 1 98 0 a49 49 0 1 1 -98 0" /></defs><text><textPath href="#sealA">Hello • I'm Praveen • Let's grow • </textPath></text></svg>
+                <i class="dock" data-dock></i>
+              </div>
+              <figcaption><span data-bind="fullName"></span><span data-bind="location"></span></figcaption>
+            </figure>
+            <div class="about__body profile">
+              <div class="profile__head">
+                <span class="profile__mono" aria-hidden="true">PK</span>
+                <div class="profile__id"><span class="profile__kick">Who I am</span><b data-bind="fullName"></b><span data-bind="role"></span></div>
+              </div>
+              <div class="about__text" id="aboutText"></div>
+              <dl class="facts" id="facts"></dl>
+              <div class="profile__foot">
+                <a class="profile__co" id="profileCo" target="_blank" rel="noopener"><i class="live"></i><span></span><em>↗</em></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 03 NUMBERS (lime) ────────────────────────────────────────── -->
+    <section class="numbers sec">
+      <div class="sx">
+        <div class="wrap">
+          <div class="numbers__head">
+            <div>
+              <div class="label label--dark"><span>(03)</span><span>In numbers</span></div>
+              <h2 class="h2" data-split>Results that <em>compound</em></h2>
+            </div>
+            <p>Every number here is a conversation that went somewhere.</p>
+          </div>
+          <div class="numbers__grid" id="stats"></div>
+        </div>
+        <div class="bands">
+          <div class="band band--b"><div class="band__track" id="mq2"></div></div>
+          <div class="band band--a"><div class="band__track" id="mq1"></div></div>
+          <i class="dock bands__dock" data-dock></i>
+        </div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 04 EXPERTISE (chapter dial) ──────────────────────────────── -->
+    <section class="expertise sec" id="expertise">
+      <div class="sx dial-wrap">
+        <div class="blob blob--violet" style="left:30%;top:20%;width:70vw"></div>
+        <div class="dial" id="dial" aria-hidden="true">
+          <span class="dial__num" id="dialNum">01</span>
+          <div class="dial__disc" id="dialDisc"></div>
+          <span class="dial__arm"></span>
+          <i class="dock dial__dock" data-dock></i>
+        </div>
+        <div class="dial__copy">
+          <header class="dial__head">
+            <div class="label"><span>(04)</span><span>Expertise</span></div>
+            <h2 class="h2" data-split>What I bring <em>to the table</em></h2>
+          </header>
+          <div class="chap" id="chap"></div>
+          <div class="pager" id="pager"></div>
+        </div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 05 EXPERIENCE ────────────────────────────────────────────── -->
+    <section class="experience sec" id="experience">
+      <div class="sx">
+        <div class="blob blob--cyan" style="left:-20%;top:5%"></div>
+        <div class="wrap exp">
+          <header class="exp__head">
+            <div class="label"><span>(05)</span><span>Experience</span></div>
+            <h2 class="h2" data-split>The <em>journey</em> so far</h2>
+          </header>
+          <div class="exp__track">
+            <div class="exp__rail" aria-hidden="true"><i class="exp__fill" id="expFill"></i><i class="dock exp__dock" id="expDock" data-dock></i></div>
+            <ol class="exp__list" id="expList"></ol>
+          </div>
+        </div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 06 SELECTED WINS (stacking deck) ─────────────────────────── -->
+    <section class="wins sec" id="work">
+      <div class="sx wins__pin">
+        <div class="wins__copy">
+          <div class="label"><span>(06)</span><span>Selected wins</span></div>
+          <h2 class="h2" data-split>Deals that <em>moved the needle</em></h2>
+          <p class="wins__lede">Real deals, real partners, real growth. A few highlights from the pipeline.</p>
+          <div class="wins__foot">
+            <div class="seal seal--wins" aria-hidden="true">
+              <svg class="seal__ring" viewBox="0 0 120 120"><defs><path id="sealW" d="M60 60 m-49 0 a49 49 0 1 1 98 0 a49 49 0 1 1 -98 0" /></defs><text><textPath href="#sealW">Deals • Partners • Growth • </textPath></text></svg>
+              <i class="dock" data-dock></i>
+            </div>
+            <div class="wins__count"><b id="winIdx">01</b><span>/</span><span id="winTotal"></span></div>
+          </div>
+        </div>
+        <div class="deck" id="deck"></div>
+        <div class="wins__bar"><i id="winsBar"></i></div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 07 MOMENTS (a short film: cinematic 3D gallery) ──────────── -->
+    <section class="gallery sec" id="moments">
+      <div class="sx gallery__pin">
+        <canvas class="gallery__gl" id="galleryGL"></canvas>
+        <div class="film" aria-hidden="true">
+          <div class="film__vig"></div>
+          <div class="film__leak"></div>
+          <i class="film__bar film__bar--t"></i><i class="film__bar film__bar--b"></i>
+          <div class="film__corners"><i></i><i></i><i></i><i></i></div>
+          <div class="film__hud film__hud--t">
+            <span class="film__rec"><i></i>Rec</span>
+            <span class="film__lab">(07) Beyond the desk</span>
+            <span class="film__tc" id="gTC">00:00:00:00</span>
+          </div>
+          <div class="film__hud film__hud--b">
+            <span>Scene <b id="gIdx">01</b> / <span id="gTotal"></span></span>
+            <span class="film__hint">Keep scrolling</span>
+            <span>2.39 : 1 · 24 fps</span>
+          </div>
+          <div class="film__title" id="filmTitle">
+            <span class="film__pre" data-bind="fullName"></span>
+            <h2 class="film__name">Beyond <em>the desk</em></h2>
+            <span class="film__post">A short film in moments</span>
+          </div>
+        </div>
+        <i class="dock gallery__dock" data-dock data-dock-hide></i>
+        <div class="gallery__caption" id="gCaption">
+          <h3 id="gTitle"></h3>
+          <p id="gText"></p>
+          <a class="gallery__cta" id="gCta" href="#contact" data-scroll="#contact" hidden><span id="gCtaT">Let's talk</span><i aria-hidden="true">→</i></a>
+        </div>
+        <div class="gallery__progress"><i id="gProg"></i></div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 08 PROCESS (light) ───────────────────────────────────────── -->
+    <section class="process sec" id="process">
+      <div class="sx process__pin">
+        <header class="head wrap">
+          <div class="label label--dark"><span>(08)</span><span>Process</span></div>
+          <h2 class="h2" data-split>How I <em>work</em></h2>
+        </header>
+        <div class="process__stage wrap">
+          <div class="process__draw">
+            <svg class="process__svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="process__base" id="pBase" d="M0 150 C 60 150 80 150 125 150 C 220 150 280 50 375 50 C 470 50 530 150 625 150 C 720 150 780 50 875 50 C 920 50 960 70 1000 90" /></svg>
+            <svg class="process__svg process__svg--line" id="pLine" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="pGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#7b5cff" /><stop offset=".55" stop-color="#ff5c8a" /><stop offset="1" stop-color="#ff8a3d" /></linearGradient></defs>
+              <path class="process__line" d="M0 150 C 60 150 80 150 125 150 C 220 150 280 50 375 50 C 470 50 530 150 625 150 C 720 150 780 50 875 50 C 920 50 960 70 1000 90" />
+            </svg>
+            <div class="process__nodes" id="pNodes"></div>
+            <i class="dock process__dock" id="pHead" data-dock></i>
+          </div>
+          <div class="process__steps" id="pSteps"></div>
+        </div>
+        <i class="shade"></i>
+      </div>
+    </section>
+
+    <!-- ── 09 CONTACT + FOOTER ──────────────────────────────────────── -->
+    <section class="contact" id="contact">
+      <div class="contact__dome" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 100 C 250 0 750 0 1000 100 Z" /></svg></div>
+      <div class="contact__panel" id="contactPanel">
+        <div class="contact__aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+        <div class="wrap contact__top">
+          <div class="label"><span>(09)</span><span>Contact</span></div>
+          <span class="contact__avail"><i class="live"></i><span data-bind="status"></span></span>
+        </div>
+        <h2 class="contact__title wrap" id="contactTitle">
+          <span class="ln"><span>Got a deal</span></span>
+          <span class="ln"><span><em>worth</em> chasing?</span></span>
+          <span class="ln ln--grad"><span>Let's talk.</span></span>
+        </h2>
+        <div class="contact__row wrap">
+          <a class="contact__btn magnetic" id="mailBtn" data-cursor-hover>
+            <svg class="contact__ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sealC" d="M60 60 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0" /></defs><text><textPath href="#sealC">Say hello • Start a conversation • </textPath></text></svg>
+            <i class="dock contact__dock" data-dock data-dock-label="Let's talk"></i>
+            <span class="sr">Email Praveen</span>
+          </a>
+          <ul class="clinks">
+            <li><a class="clink" id="cEmail"><span class="clink__k">Email</span><span class="clink__v" id="cEmailV"></span><i class="clink__arr">↗</i></a><button class="clink__copy" id="cCopy" type="button">Copy</button></li>
+            <li><a class="clink" id="cPhone"><span class="clink__k">Phone</span><span class="clink__v" id="cPhoneV"></span><i class="clink__arr">↗</i></a></li>
+            <li><a class="clink" id="cIn" target="_blank" rel="noopener"><span class="clink__k">LinkedIn</span><span class="clink__v">View profile</span><i class="clink__arr">↗</i></a></li>
+          </ul>
+        </div>
+        <div class="pit" id="pit" data-cursor="Drag">
+          <div class="pit__head wrap"><span class="pit__k">Toolkit &amp; strengths</span><span class="pit__hint">Grab one and throw it</span></div>
+          <div class="pit__box" id="pitBox"></div>
+        </div>
+        <div class="bigmq" aria-hidden="true"><div class="bigmq__track" id="bigMq"></div></div>
+        <footer class="footer wrap">
+          <span>© <span data-year></span> <span data-bind="fullName"></span></span>
+          <span id="clock"></span>
+          <a href="#top" data-scroll="#top" class="ulink">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- the travelling orb: it flies from section to section and settles into a slot in each one -->
+  <div class="orb" id="orb" aria-hidden="true"><div class="orb__ball"><i class="orb__foil"></i><i class="orb__shade"></i></div><i class="orb__ring"></i><b class="orb__label" id="orbLabel"></b></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <!-- the photo pack (about 1 MB) is only needed when index.html is opened straight from the disk -->
+  <script>if (location.protocol === "file:") document.write('<script src="js/images.js"><\/script>');</script>
+  <script src="js/data.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# local only: editor settings, earlier backups and design concept images
+.claude/
+saved-sites/
+concepts/
+Thumbs.db
+desktop.ini
+.DS_Store
