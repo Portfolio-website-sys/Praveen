@@ -5,3 +5,6 @@ concepts/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# original full-size photos stay on this computer (the site loads the compressed copies in assets/img/web/)
+/assets/img/*.*
